@@ -5,8 +5,8 @@
   },
   "scripts": {
     "layout": "node scripts/layout.mjs",
-    "css": "tailwindcss -i src/input.css -o src/output.css --minify",
+    "css": "tailwindcss -i input.css -o output.css --minify",
     "build": "npm run layout && npm run css",
-    "dev": "npm run layout && tailwindcss -i src/input.css -o src/output.css --watch"
+    "dev": "npm run layout && tailwindcss -i input.css -o output.css --watch"
   }
 }

@@ -1,14 +1,14 @@
-// Injects shared partials into every page in src/*.html.
-//   <!-- @head --> ... <!-- /@head -->      ← src/partials/head.html
-//   <!-- @header --> ... <!-- /@header -->  ← src/partials/header.html
-//   <!-- @footer --> ... <!-- /@footer -->  ← src/partials/footer.html
+// Injects shared partials into every page in *.html (repo root).
+//   <!-- @head --> ... <!-- /@head -->      ← partials/head.html
+//   <!-- @header --> ... <!-- /@header -->  ← partials/header.html
+//   <!-- @footer --> ... <!-- /@footer -->  ← partials/footer.html
 // The nav link pointing at the current page gets aria-current="page".
 // Run: npm run layout   (also part of npm run build)
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const src = join(dirname(fileURLToPath(import.meta.url)), "..", "src");
+const src = join(dirname(fileURLToPath(import.meta.url)), "..");
 const partial = (name) => readFileSync(join(src, "partials", `${name}.html`), "utf8").trim();
 const parts = { head: partial("head"), header: partial("header"), footer: partial("footer") };
 
