@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "scripts": {
+    "layout": "node scripts/layout.mjs",
+    "css": "tailwindcss -i src/input.css -o src/output.css --minify",
+    "build": "npm run layout && npm run css",
+    "dev": "npm run layout && tailwindcss -i src/input.css -o src/output.css --watch"
+  }
+}

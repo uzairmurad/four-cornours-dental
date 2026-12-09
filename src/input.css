@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+
+  /* Brand palette — sampled from the Four Corners logo */
+  --color-teal: #009ca7;
+  --color-teal-dark: #007a83;
+  --color-teal-deep: #0b4f55;
+  --color-teal-mid: #78c2cc;
+  --color-teal-soft: #bcdee4;
+  --color-teal-wash: #eaf5f6;
+  --color-tan: #a57e61;
+  --color-tan-dark: #8a6649;
+  --color-sand: #f4ede6;
+  --color-cream: #fbf9f6;
+  --color-ink: #1d2a2e;
+  --color-muted: #5b6b70;
+  --color-line: #e7e1da;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
+  body { @apply bg-cream text-ink font-sans antialiased; }
+  ::selection { background: var(--color-teal-soft); }
+  img { @apply select-none; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .section { @apply py-20 md:py-28; }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-tan;
+  }
+  .eyebrow::before { content: ""; @apply h-px w-8 bg-tan; }
+  .eyebrow-center::after { content: ""; @apply h-px w-8 bg-tan; }
+
+  .h-display { @apply font-display font-normal tracking-tight text-ink; }
+  .h-section { @apply font-display text-4xl leading-[1.1] tracking-tight md:text-5xl lg:text-[3.5rem]; }
+  .lead { @apply text-lg leading-relaxed text-muted; }
+
+  .btn {
+    @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3.5
+      text-sm font-semibold whitespace-nowrap transition-all duration-300;
+  }
+  .btn-primary { @apply bg-teal text-white shadow-lg shadow-teal/25 hover:-translate-y-0.5 hover:bg-teal-dark hover:shadow-xl hover:shadow-teal/30; }
+  .btn-primary::after {
+    content: ""; @apply absolute inset-y-0 -left-1/2 -z-10 w-1/3 -skew-x-12 bg-white/25;
+    transform: translateX(-150%); transition: transform .8s ease;
+  }
+  .btn-primary:hover::after { transform: translateX(500%); }
+  .btn-ghost { @apply border border-ink/15 bg-white text-ink hover:border-teal hover:text-teal; }
+  .btn-white { @apply bg-white text-teal-deep hover:-translate-y-0.5 hover:bg-cream; }
+  .btn-outline-white { @apply border border-white/40 text-white hover:bg-white/10; }
+  .btn .arrow { @apply transition-transform duration-300; }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  .card { @apply rounded-3xl border border-line bg-white; }
+  .card-hover { @apply transition duration-500 hover:-translate-y-1.5 hover:border-teal-soft hover:shadow-2xl hover:shadow-teal/10; }
+
+  .icon-tile { @apply grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-teal-wash text-teal transition duration-300; }
+  .group:hover .icon-tile { @apply bg-teal text-white -rotate-6; }
+  .icon { @apply h-6 w-6; }
+
+  .section-num { @apply font-display text-sm text-tan; }
+
+  .pill { @apply rounded-full border border-line bg-white px-4 py-2 text-sm transition hover:border-teal hover:text-teal; }
+
+  .field {
+    @apply w-full rounded-2xl border border-line bg-cream px-4 py-3.5 text-sm text-ink outline-none transition
+      placeholder:text-muted/60 focus:border-teal focus:bg-white focus:ring-4 focus:ring-teal/10;
+  }
+  .field-label { @apply mb-3 block text-xs font-semibold uppercase tracking-wider text-muted; }
+
+  .chip {
+    @apply cursor-pointer rounded-2xl border border-line bg-white px-3 py-2.5 text-center text-sm font-medium
+      transition-all duration-200 hover:border-teal hover:text-teal;
+  }
+  .chip[aria-pressed="true"] { @apply border-teal bg-teal text-white shadow-md shadow-teal/25 hover:text-white; }
+  .chip:disabled { @apply cursor-not-allowed border-dashed opacity-40 hover:border-line hover:text-ink; }
+
+  .nav-link { @apply relative py-2 text-sm font-medium text-ink/75 transition hover:text-ink; }
+  .nav-link::after {
+    content: ""; @apply absolute bottom-0 left-0 h-0.5 w-full origin-right scale-x-0 rounded bg-tan transition-transform duration-300;
+  }
+  .nav-link:hover::after, .nav-link[aria-current="page"]::after { @apply origin-left scale-x-100; }
+  .nav-link[aria-current="page"] { @apply text-ink; }
+  .m-link[aria-current="page"] { @apply bg-white text-teal; }
+
+  /* Inner-page hero */
+  .page-hero { @apply relative overflow-hidden pt-40 pb-16 md:pt-48 md:pb-24; }
+  .page-hero::before {
+    content: ""; @apply pointer-events-none absolute -top-72 -right-20 h-[520px] w-[560px] rounded-full bg-teal-soft/50 blur-3xl;
+  }
+  .page-hero::after {
+    content: ""; @apply pointer-events-none absolute -top-24 -left-40 h-[360px] w-[420px] rounded-full bg-sand blur-3xl;
+  }
+  .crumbs { @apply flex items-center gap-2 text-sm text-muted; }
+  .crumbs a { @apply hover:text-teal; }
+
+  .dot-grid {
+    background-image: radial-gradient(var(--color-teal-soft) 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
+  }
+}
+
+/* ---------- Animations ---------- */
+/* Hidden states only apply when JS is running (html.js), so content never stays invisible */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--d, 0s);
+}
+.js .reveal-left { transform: translateX(-40px); }
+.js .reveal-right { transform: translateX(40px); }
+.js .reveal-scale { transform: scale(.92); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* Image wipe: the clip sits on the <img>, not the observed container
+   (Chrome's IntersectionObserver treats a fully clipped target as invisible). */
+.reveal-img { overflow: hidden; }
+.js .reveal-img > img {
+  clip-path: inset(100% 0 0 0);
+  transform: scale(1.25);
+  transition: clip-path 1.2s cubic-bezier(.7,0,.2,1), transform 1.6s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--d, 0s);
+}
+.js .reveal-img.in > img { clip-path: inset(0 0 0 0); transform: scale(1); }
+.js .reveal-img.in.zoom:hover > img, .js .group:hover .reveal-img.in.zoom > img { transform: scale(1.07); transition-delay: 0s; }
+
+.word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.word > span { display: inline-block; }
+.js .word > span { transform: translateY(110%); transition: transform 1s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+.js.loaded .word > span { transform: none; }
+
+.zoom { overflow: hidden; }
+.zoom img { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.zoom:hover img, .group:hover .zoom img { transform: scale(1.07); }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; animation: marquee var(--speed, 40s) linear infinite; }
+.marquee-track.reverse { animation-direction: reverse; }
+.marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+.marquee-wrap { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+
+@keyframes float { 50% { transform: translateY(-12px); } }
+.float { animation: float 6s ease-in-out infinite; }
+.float-slow { animation: float 8s ease-in-out infinite; animation-delay: -3s; }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 22s linear infinite; }
+
+@keyframes pulse-ring { 0% { transform: scale(.8); opacity: .7; } 100% { transform: scale(2.4); opacity: 0; } }
+.pulse-dot { position: relative; }
+.pulse-dot::before { content: ""; position: absolute; inset: 0; border-radius: 9999px; background: currentColor; animation: pulse-ring 1.8s ease-out infinite; }
+
+.faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
+.faq-body > div { overflow: hidden; }
+details[open] .faq-body { grid-template-rows: 1fr; }
+details summary::-webkit-details-marker { display: none; }
+details .faq-icon { transition: transform .35s ease, background-color .3s; }
+details[open] .faq-icon { transform: rotate(45deg); background: var(--color-teal); color: #fff; border-color: var(--color-teal); }
+
+#header.scrolled .nav-shell { @apply border-line bg-cream/85 shadow-lg shadow-ink/5 backdrop-blur-xl; }
+#progress { transform-origin: 0 50%; transform: scaleX(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal, .reveal-img > img, .word > span { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+}
